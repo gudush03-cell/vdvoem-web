@@ -46,7 +46,7 @@ for(const path of ['/game.html','/secure-game.html','/secure-purchase.html']){
   assert.match(html,/<html\b/i);
   if(path==='/game.html')assert.match(html,/href="\.\/secure-game\.html"/);
   if(path==='/secure-game.html')assert.match(html,/app-secure\.js/);
-  if(path==='/secure-purchase.html')assert.match(html,/data-telegram-login|telegram-widget\.js/);
+  if(path==='/secure-purchase.html')assert.match(html,/data-telegram-login|telegram-widget\.js|telegram-login\.js|VdvoemTelegramLogin\.mount/);
   console.log('PASS website '+path);
 }
 const script=await getWithRetry(website+'/app-secure.js');
@@ -65,7 +65,7 @@ for(const path of ['/','/secure-game.html','/secure-purchase.html','/offer.html'
     assert.match(body,/app-secure\.js/);
   } else if(path==='/secure-purchase.html'){
     assert.match(body,/\/api\/checkout/);
-    assert.match(body,/data-telegram-login|telegram-widget\.js/);
+    assert.match(body,/data-telegram-login|telegram-widget\.js|telegram-login\.js|VdvoemTelegramLogin\.mount/);
   } else if(path==='/app-secure.js'){
     assert.match(body,/\/api\/account\/card/);
   } else if(path==='/offer.html'){
