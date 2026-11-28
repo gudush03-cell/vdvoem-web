@@ -92,6 +92,8 @@ const health=await getWithRetry(backend+'/health');
 const status=await health.json();
 assert.equal(status.status,'ok');
 assert.equal(status.price_rub,10,'Temporary real checkout price must match the published site');
+assert.equal(status.checkout_mode,'live','Real checkout should be open');
+assert.equal(status.payments_enabled,true,'Robokassa checkout should be enabled');
 assert.equal(status.database_initialized,true);
 assert.equal(status.game_cards_loaded,true);
 assert.equal(status.game_cards_total,168);
@@ -110,6 +112,9 @@ async function invalidRequest(path,body) {
 }
 await invalidRequest('/api/auth/telegram',{
   id:123456789,auth_date:Math.floor(Date.now()/1000),hash:'a'.repeat(64)
+});
+await invalidRequest('/api/checkout',{
+  offerAccepted:true,privacyRead:true,termsVersion:'2026-11-23.1'
 });
 await invalidRequest('/api/account/card',{deck:'laugh',index:0});
 const guestStatus=await fetch(backend+'/api/account/status',{
