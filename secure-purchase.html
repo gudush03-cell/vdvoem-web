@@ -193,8 +193,8 @@ p{color:#f1e0e7}.price{line-height:1.2;margin:14px 0 4px}h1{margin-bottom:5px}#p
   <div id="purchaseOffer">
     <h1>Полная версия</h1>
     <p>168 цифровых карточек в 10 колодах</p>
-    <div class="purchase-price-card" aria-label="Полный доступ за 499 рублей">
-      <strong class="price">499 ₽</strong>
+    <div class="purchase-price-card" aria-label="Полный доступ за 10 рублей">
+      <strong class="price">10 ₽</strong>
       <span>Один платёж, без подписки</span>
     </div>
     <a href="https://robokassa.com/" aria-label="Сайт Robokassa"><img src="https://robokassa.com/local/templates/robokassa/images/logo.svg" alt="Robokassa" style="display:block;width:112px;height:auto;margin:12px auto;padding:7px 10px;background:white;border-radius:8px"></a>
@@ -600,7 +600,7 @@ async function checkPayment() {
         checking = false;
         return;
       }
-      try { const key='vdvoem.analytics.confirmed.'+currentOrder; if(!sessionStorage.getItem(key)){window.vdvoemTrack?.('purchase_confirmed',{currency:'RUB',value:499,payment_mode:'unverified'});sessionStorage.setItem(key,'1');} } catch {}
+      try { const key='vdvoem.analytics.confirmed.'+currentOrder; if(!sessionStorage.getItem(key)){window.vdvoemTrack?.('purchase_confirmed',{currency:'RUB',value:10,payment_mode:'unverified'});sessionStorage.setItem(key,'1');} } catch {}
       showPaidAccess();
 
       checking = false;

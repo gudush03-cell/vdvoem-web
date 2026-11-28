@@ -57,7 +57,7 @@ console.log('PASS protected client script');
 const cloudflareWebsite='https://vdvoem-web.pages.dev';
 for(const path of ['/','/secure-game.html','/secure-purchase.html','/offer.html','/privacy.html','/app-secure.js']){
   const body=await getPublishedText(cloudflareWebsite+path,
-    path==='/offer.html'?/499 ₽/:path==='/privacy.html'?/Политика обработки персональных данных/:/[\\s\\S]/);
+    path==='/offer.html'?/10 ₽/:path==='/privacy.html'?/Политика обработки персональных данных/:/[\\s\\S]/);
   if(path==='/') {
     assert.match(body,/secure-purchase\.html/);
     assert.match(body,/secure-game\.html/);
@@ -69,7 +69,7 @@ for(const path of ['/','/secure-game.html','/secure-purchase.html','/offer.html'
   } else if(path==='/app-secure.js'){
     assert.match(body,/\/api\/account\/card/);
   } else if(path==='/offer.html'){
-    assert.match(body,/499 ₽/);
+    assert.match(body,/10 ₽/);
     assert.match(body,/privacy\.html/);
     assert.doesNotMatch(body,/Это проект оферты|Цена в рублях будет показана/);
   } else if(path==='/privacy.html'){
@@ -82,8 +82,8 @@ for(const path of ['/','/secure-game.html','/secure-purchase.html','/offer.html'
 }
 
 
-const legal=await getPublishedText(website+'/offer.html',/499 ₽/);
-assert.match(legal,/499 ₽/);
+const legal=await getPublishedText(website+'/offer.html',/10 ₽/);
+assert.match(legal,/10 ₽/);
 const privacy=await getPublishedText(website+'/privacy.html',/Политика обработки персональных данных/);
 assert.match(privacy,/Политика обработки персональных данных/);
 console.log('PASS original site legal pages');
@@ -91,6 +91,7 @@ console.log('PASS original site legal pages');
 const health=await getWithRetry(backend+'/health');
 const status=await health.json();
 assert.equal(status.status,'ok');
+assert.equal(status.price_rub,10,'Temporary real checkout price must match the published site');
 assert.equal(status.database_initialized,true);
 assert.equal(status.game_cards_loaded,true);
 assert.equal(status.game_cards_total,168);
