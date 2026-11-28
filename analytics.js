@@ -27,6 +27,13 @@
       window.dataLayer.push({ event: 'vdvoem_' + name, source: safe.source, payment_mode: safe.payment_mode });
     }
   };
+  const isCheckout = url => url.origin === location.origin &&
+    /\/(?:secure-)?purchase\.html$/.test(url.pathname);
+  const checkoutSource = (url, fallback) => {
+    const source = url.searchParams.get('checkout_source');
+    return source === 'direct' || source === 'after_demo' ? source : fallback;
+  };
+  const currentUrl = new URL(location.href);
   document.addEventListener('click', event => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -35,7 +42,7 @@
       return;
     }
     if (target.closest('#buy')) {
-      window.vdvoemTrack('checkout_start', { source: 'purchase_page' });
+      window.vdvoemTrack('checkout_start', { source: checkoutSource(currentUrl, 'purchase_page') });
       return;
     }
     const anchor = target.closest('a[href]');
@@ -45,13 +52,13 @@
       const url = new URL(href, location.href);
       if (url.hostname === 't.me' && url.pathname.toLowerCase().includes('vdvoemnalegkebot')) {
         window.vdvoemTrack('telegram_open', { source: 'landing' });
-      } else if (url.origin === location.origin && url.pathname.endsWith('/purchase.html')) {
-        window.vdvoemTrack('checkout_click', { source: 'website' });
+      } else if (isCheckout(url)) {
+        window.vdvoemTrack('checkout_click', { source: checkoutSource(url, 'website') });
       }
     } catch {}
   }, { passive: true });
-  if (location.pathname.endsWith('/purchase.html')) {
-    window.vdvoemTrack('checkout_view', { source: 'purchase_page' });
+  if (isCheckout(currentUrl)) {
+    window.vdvoemTrack('checkout_view', { source: checkoutSource(currentUrl, 'purchase_page') });
   }
   const demoFinishPanel = document.getElementById('purchasePanel');
   if (demoFinishPanel) {
