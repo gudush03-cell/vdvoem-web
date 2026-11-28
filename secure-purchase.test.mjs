@@ -24,6 +24,14 @@ test('Payment screen has no manual retry or second-order buttons', () => {
   assert.doesNotMatch(script, /retry\.addEventListener|newOrder\.addEventListener/);
 });
 
+test('checkout keeps account success calm and puts legal links in the footer', () => {
+  assert.doesNotMatch(html, /Покупка для этого аккаунта не найдена|Нужен другой аккаунт\?|Создаём заказ/);
+  assert.match(html, /id="telegramStatus"[^>]*role="status"/);
+  assert.match(script, /Вход выполнен · \$\{accountLabel/);
+  assert.match(html, /class="payment-help purchase-documents"[\s\S]*Публичная оферта[\s\S]*Политика обработки данных[\s\S]*Условия возврата/);
+  assert.match(html, /purchase-price-card/);
+});
+
 
 function boot(token = null, {paid = false, unauthorized = false, live = true, healthFailed = false, pendingOrder = false} = {}) {
   const elements = new Map();
@@ -43,7 +51,7 @@ function boot(token = null, {paid = false, unauthorized = false, live = true, he
   const el = id => {
     if (!elements.has(id)) {
       elements.set(id, {
-        id, disabled:false, hidden:false, textContent:'',
+        id, disabled:false, hidden:false, textContent:'', dataset:{},
         listeners:new Map(), children:[],
         replaceChildren(...children) { this.children = children; },
         addEventListener(type, handler) { this.listeners.set(type, handler); },
@@ -179,34 +187,16 @@ test('expired Telegram session is not treated as paid', async () => {
  assert.equal(accountCalls(requests).length,1);
 });
 
-test('a signed-in unpaid buyer sees the purchase account and can switch it', async () => {
-  const {el,sessions,dataset} = boot('a'.repeat(43));
+test('a signed-in unpaid buyer sees a friendly login confirmation and payment option', async () => {
+  const {el,dataset} = boot('a'.repeat(43));
   await settle();
-  assert.match(el('telegramStatus').textContent,/покупка для этого аккаунта не найдена/i);
-  assert.equal(el('switchPurchaseAccount').hidden,false);
+  assert.match(el('telegramStatus').textContent,/Вход выполнен · @buyer/);
+  assert.doesNotMatch(el('telegramStatus').textContent,/покупка|не найдена/i);
+  assert.equal(el('telegramStatus').dataset.state,'success');
   assert.equal(el('telegramLogin').hidden,true);
+  assert.equal(el('buy').hidden,false);
   assert.equal(dataset.purchaseVerified,'false');
   assert.equal(dataset.telegramAuthenticated,'true');
-  await el('switchPurchaseAccount').listeners.get('click')();
-  assert.equal(sessions.has('vdvoem.preview.token'),false);
-  assert.equal(el('telegramLogin').hidden,false);
-  assert.equal(el('terms').hidden,true);
-  assert.equal(dataset.telegramAuthenticated,'false');
-});
-
-test('account switch explains Telegram-side profile switching and detects the same returned account', async () => {
-  const {el,sessions,authenticate} = boot('a'.repeat(43));
-  await settle();
-  await el('switchPurchaseAccount').listeners.get('click')();
-  assert.equal(sessions.has('vdvoem.preview.token'),false);
-  assert.equal(el('telegramLogin').hidden,false);
-  assert.equal(el('accountSwitchHelp').hidden,false);
-  assert.match(html,/Настройки → Конфиденциальность → Активные веб-сайты/);
-  await authenticate({id:'123456789',username:'buyer'});
-  await settle();
-  assert.match(el('telegramStatus').textContent,/Telegram снова подтвердил тот же профиль/);
-  assert.equal(el('accountSwitchHelp').hidden,false);
-  assert.equal(el('buy').hidden,false);
 });
 
 test('non-live backend never creates a checkout order for an authenticated buyer', async () => {
