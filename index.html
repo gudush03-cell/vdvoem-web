@@ -901,16 +901,18 @@ try{if(sessionStorage.getItem('vdvoem.preview.token'))document.documentElement.d
   function startSite() {
 'use strict';
 
-// Only the six cards explicitly free in the original project.
-// Do not put premium cards or purchase entitlements in a public JS bundle.
-const demoCards = [
-  {deck:'ОРЁМ',tone:'#ead2bd',ink:'#291f23',title:'ВЕРНИТЕ МОЙ 2017',body:['Что из времён 2017-го ты бы с удовольствием вернул(а) прямо сейчас?','А что оттуда должно навсегда остаться в прошлом?']},
-  {deck:'Я ТЕБЯ ЗНАЮ?',tone:'#e4a5b0',ink:'#291f23',title:'СИНХРОН',body:['На счёт три одновременно покажите на себя или партнёра:','• кто забудет, зачем вошёл в комнату; • кто предложит спонтанно куда-нибудь уехать; • кто обидится и скажет: «Я не обиделся(ась)»; • кто потратит слишком много на какую-нибудь херню; • кто первым заговорит после ссоры.','Сколько ответов из пяти совпало?']},
-  {deck:'ОРЁМ',tone:'#ead2bd',ink:'#291f23',title:'НИШЕВОСТЬ',body:['В какой максимально странной или бесполезной теме ты внезапно эксперт уровня «даже не спорь со мной»?']},
-  {deck:'Я ТЕБЯ ЗНАЮ?',tone:'#e4a5b0',ink:'#291f23',title:'ТРАТИМ',body:['Партнёру прямо сейчас переводят сумму, равную его месячному доходу. Никаких долгов и обязательных расходов.','Запиши, на что он первым делом потратит часть денег. Партнёр одновременно записывает настоящий ответ.','Открывайте вместе.']},
-  {deck:'ВНУТРИ',tone:'#d1c8df',ink:'#291f23',title:'МНЕ ТЕБЯ НЕ ХВАТАЛО',body:['Вспомни конкретный момент, когда ты особенно сильно хотел(а), чтобы я оказался(ась) рядом.','Где ты был(а) и что тогда происходило?']},
-  {deck:'ВНУТРИ',tone:'#d1c8df',ink:'#291f23',title:'ВЕРНИ МЕНЯ ТУДА',body:['Выбери один день наших отношений, который ты хотел(а) бы прожить ещё раз без каких-либо изменений.','Восстанови его от утра до вечера.']}
-];
+// Демо получает выбранные карты из основной колоды на сервере.
+const demoApi='https://perceptive-patience-production-79bfb421.up.railway.app/api/demo-cards';
+const demoStyles={
+  laugh:{deck:'ОРЁМ',tone:'#ead2bd'},know:{deck:'Я ТЕБЯ ЗНАЮ?',tone:'#e4a5b0'},
+  unsaid:{deck:'Я ЭТО НЕ ГОВОРИЛ(А)',tone:'#e9b4c1'},inside:{deck:'ВНУТРИ',tone:'#d1c8df'},
+  mend:{deck:'ПОЧИНИМ',tone:'#d1dcc9'},choose:{deck:'ВЫБИРАЙ',tone:'#eeb2a9'},
+  scene:{deck:'СИТУАЦИЯ',tone:'#b7cde2'},silent:{deck:'БЕЗ СЛОВ',tone:'#d8d7d9'},
+  midnight:{deck:'ПОСЛЕ ПОЛУНОЧИ',tone:'#713647'},exhale:{deck:'ВЫДОХ',tone:'#dce9e6'}
+};
+let demoCards=[];
+let demoCardsPromise=null;
+let demoLoading=false;
 
 const dialog=document.getElementById('demoDialog');
 const card=document.getElementById('demoCard');
@@ -939,17 +941,47 @@ function showCard(){
   if(!motion){card.classList.remove('card-enter');void card.offsetWidth;card.classList.add('card-enter');}
   gameContent.scrollTop=0;
 }
-function openDemo(){
+async function loadDemoCards(){
+  if(demoCards.length===6)return demoCards;
+  if(!demoCardsPromise)demoCardsPromise=(async()=>{
+    const response=await fetch(demoApi,{cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!Array.isArray(data.cards)||data.cards.length!==6)throw Error('Демо временно недоступно.');
+    return data.cards.map(item=>{
+      const style=demoStyles[item?.deck],c=item?.card;
+      if(!style||typeof c?.title!=='string'||!Array.isArray(c.body)||!c.body.every(line=>typeof line==='string'))throw Error('Не удалось загрузить карточки.');
+      return {...c,...style,ink:'#291f23'};
+    });
+  })();
+  try{demoCards=await demoCardsPromise;return demoCards;}catch(error){demoCardsPromise=null;throw error;}
+}
+async function openDemo(){
+  if(demoLoading)return;
+  demoLoading=true;
   previousFocus=document.activeElement;
   clearTimeout(nextUnlockTimer);nextUnlockTimer=0;nextLocked=false;
   const nextButton=document.getElementById('nextCard');
-  nextButton.disabled=false;nextButton.removeAttribute('aria-busy');
+  nextButton.disabled=true;nextButton.setAttribute('aria-busy','true');nextButton.textContent='Загружаем карты…';
   at=0;
   purchasePanel.hidden=true;
   gameContent.hidden=false;
-  showCard();
+  document.getElementById('cardTitle').textContent='Загружаем карты…';
+  document.getElementById('cardBody').replaceChildren();
+  document.getElementById('cardDeck').textContent='ВДВОЁМ НАЛЕГКЕ';
+  document.getElementById('cardNumber').textContent='01 / 06';
+  document.getElementById('cardCounter').textContent='01 / 06';
+  document.getElementById('turnText').textContent='Сейчас ходит девушка. Загружаем первую карту.';
   if(!dialog.open)dialog.showModal();
-  document.getElementById('nextCard').focus({preventScroll:true});
+  try{
+    await loadDemoCards();
+    showCard();
+    nextButton.disabled=false;nextButton.removeAttribute('aria-busy');nextButton.focus({preventScroll:true});
+  }catch{
+    document.getElementById('cardTitle').textContent='Не удалось загрузить карты';
+    document.getElementById('cardBody').replaceChildren(Object.assign(document.createElement('p'),{textContent:'Проверьте соединение и попробуйте ещё раз.'}));
+    document.getElementById('turnText').textContent='Демо временно недоступно.';
+    nextButton.disabled=false;nextButton.removeAttribute('aria-busy');nextButton.textContent='Попробовать ещё раз';nextButton.focus({preventScroll:true});
+  }finally{demoLoading=false;}
 }
 function showPurchase(){
   window.vdvoemTrack?.('demo_complete', {source:'landing'});
@@ -972,6 +1004,7 @@ document.querySelectorAll('[data-close-purchase]').forEach(b=>b.addEventListener
 document.getElementById('closeDemo').addEventListener('click',closeDemo);
 document.getElementById('nextCard').addEventListener('click',()=>{
   if(nextLocked)return;
+  if(!demoCards.length){openDemo();return;}
   nextLocked=true;
   const next=document.getElementById('nextCard');
   next.disabled=true;next.setAttribute('aria-busy','true');
