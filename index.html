@@ -598,7 +598,7 @@ main,.site-header{position:relative;z-index:1}
 }
 @media(prefers-reduced-motion:reduce){.feature-card:hover{transform:none}}
 </style>
-<script src="./analytics.js?v=checkout-source-1" defer></script>
+<script src="./analytics.js?v=first-party-1" defer></script>
 <style id="ux-mobile-faq-2026">
 /* Final polish: short mobile choice cards, animated FAQ and legal drawer */
 .mobile-copy,.hero-choice-short{display:none}
@@ -949,6 +949,7 @@ function openDemo(){
   document.getElementById('nextCard').focus({preventScroll:true});
 }
 function showPurchase(){
+  window.vdvoemTrack?.('demo_complete', {source:'landing'});
   gameContent.hidden=true;
   purchasePanel.hidden=false;
   purchasePanel.scrollTop=0;

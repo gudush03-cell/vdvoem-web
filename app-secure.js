@@ -76,6 +76,7 @@ async function accountGame(){
  const status=await api('/api/account/status',null,'GET');
  if(authToken!==checkedToken)return;
  accountVerified=status.signedIn===true;
+ if(accountVerified)window.vdvoemAnalyticsLink?.(checkedToken);
  updateHeaderAuth();
  if(!status.paid){$('loginStatus').textContent=`Вход выполнен: ${telegramLabel||'аккаунт Telegram'}. Покупка для этого аккаунта не найдена. Если покупали с другого Telegram, смените аккаунт ниже.`; $('switchAccount').hidden=false;$('buyGameFromLogin').hidden=false;showView('loginView');return;}
  // Do not occupy the one-active-party lease while browsing decks.

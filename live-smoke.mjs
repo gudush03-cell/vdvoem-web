@@ -142,3 +142,19 @@ for(const origin of ['https://fake.vdvoemnalegke.online','http://vdvoemnalegke.o
 console.log('PASS production HTTPS origins allowed, spoofed origins blocked');
 
 console.log('PASS unauthorized Telegram signature and paid card requests rejected');
+
+const privateReport=await fetch(backend+'/analytics',{redirect:'manual',signal:AbortSignal.timeout(12000)});
+assert.equal(privateReport.status,401,'Analytics report must stay private');
+assert.match(privateReport.headers.get('www-authenticate')||'',/^Basic /);
+const collectorPreflight=await fetch(backend+'/api/analytics/event',{
+  method:'OPTIONS',headers:{Origin:website,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,authorization'},
+  signal:AbortSignal.timeout(12000)
+});
+assert.equal(collectorPreflight.status,204);
+assert.equal(collectorPreflight.headers.get('access-control-allow-origin'),website);
+const guestFunnel=await fetch(backend+'/api/analytics/event',{
+  method:'POST',headers:{Origin:website,'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),
+  body:JSON.stringify({event:'account_link',id:'cbb3d465-9eb8-45a0-80bc-f77418e72d15',channel:'direct'})
+});
+assert.equal(guestFunnel.status,401,'Guest must not create an authenticated account event');
+console.log('PASS first-party analytics ready and aggregate report private');
