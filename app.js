@@ -1,5 +1,6 @@
 (()=>{'use strict';
 const API='https://perceptive-patience-production-79bfb421.up.railway.app/api/game';
+const DEMO_API=API.replace(/\/api\/game$/,'/api/demo-cards');
 const keys=['laugh','know','unsaid','inside','mend','choose','scene','silent','midnight','exhale'];
 const mainKeys=keys.slice(0,6);
 const descriptions={
@@ -27,14 +28,7 @@ silent:['Без слов','🤫','#d8d7d9','Тайная раздача в па�
 midnight:['После полуночи','🌙','#713647','По желанию обоих'],
 exhale:['Выдох','🌿','#dce9e6','Финал для двоих']
 };
-const demo=[
-{deck:'ОРЁМ',tone:'#ead2bd',title:'ВЕРНИТЕ МОЙ 2017',body:['Что из времён 2017-го ты бы с удовольствием вернул(а) прямо сейчас?','А что оттуда должно навсегда остаться в прошлом?']},
-{deck:'Я ТЕБЯ ЗНАЮ?',tone:'#e4a5b0',title:'СИНХРОН',body:['На счёт три одновременно покажите на себя или партнёра:','• кто забудет, зачем вошёл в комнату; • кто предложит спонтанно куда-нибудь уехать; • кто обидится и скажет: «Я не обиделся(ась)»; • кто потратит слишком много на какую-нибудь херню; • кто первым заговорит после ссоры.','Сколько ответов из пяти совпало?']},
-{deck:'ОРЁМ',tone:'#ead2bd',title:'НИШЕВОСТЬ',body:['В какой максимально странной или бесполезной теме ты внезапно эксперт уровня «даже не спорь со мной»?']},
-{deck:'Я ТЕБЯ ЗНАЮ?',tone:'#e4a5b0',title:'ТРАТИМ',body:['Партнёру прямо сейчас переводят сумму, равную его месячному доходу. Никаких долгов и обязательных расходов.','Запиши, на что он первым делом потратит часть денег. Партнёр одновременно записывает настоящий ответ.','Открывайте вместе.']},
-{deck:'ВНУТРИ',tone:'#d1c8df',title:'МНЕ ТЕБЯ НЕ ХВАТАЛО',body:['Вспомни конкретный момент, когда ты особенно сильно хотел(а), чтобы я оказался(ась) рядом.','Где ты был(а) и что тогда происходило?']},
-{deck:'ВНУТРИ',tone:'#d1c8df',title:'ВЕРНИ МЕНЯ ТУДА',body:['Выбери один день наших отношений, который ты хотел(а) бы прожить ещё раз без каких-либо изменений.','Восстанови его от утра до вечера.']}
-];
+let demo=[],demoLoadPromise=null,demoLoading=false;
 const $=id=>document.getElementById(id);
 const views=['homeView','loginView','lobbyView','handoffView','secretView','consentView','playView','finishView'];
 const gamePage=location.pathname.split('/').pop().toLowerCase()==='game.html';
@@ -136,7 +130,32 @@ function showPendingDeckIntro(){
 }
 function nextPlayer(){party.player=party.player===1?2:1;}
 function playerName(player){return player===1?'Девушка':'Парень';}
-function startDemo(){window.vdvoemTrack?.('demo_start',{source:'game_page'});party={mode:'demo',queue:demo.map((_,i)=>({demo:i})),index:0,player:1,skips:{1:1,2:1},secrets:null,seen:[]};aside=null;render();showView('playView');}
+async function loadDemoCards(){
+ if(demo.length===6)return demo;
+ if(!demoLoadPromise)demoLoadPromise=(async()=>{
+  const response=await fetch(DEMO_API,{cache:'no-store'});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!Array.isArray(data.cards)||data.cards.length!==6)throw Error('Демо временно недоступно.');
+  return data.cards.map(item=>{
+   const info=meta[item?.deck],card=item?.card;
+   if(!info||typeof card?.title!=='string'||!Array.isArray(card.body)||!card.body.every(line=>typeof line==='string'))throw Error('Неверный формат карточки.');
+   return {...card,deck:info[0],tone:info[2],ink:'#291f23'};
+  });
+ })();
+ try{demo=await demoLoadPromise;return demo;}catch(error){demoLoadPromise=null;throw error;}
+}
+async function startDemo(){
+ if(demoLoading)return;
+ demoLoading=true;
+ const button=$('startDemo'),label=button?.textContent;
+ if(button){button.disabled=true;button.textContent='Загружаем карты…';}
+ try{
+  await loadDemoCards();
+  window.vdvoemTrack?.('demo_start',{source:'game_page'});
+  party={mode:'demo',queue:demo.map((_,i)=>({demo:i})),index:0,player:1,skips:{1:1,2:1},secrets:null,seen:[]};aside=null;render();showView('playView');
+ }catch{toast('Не удалось загрузить демо. Проверьте соединение и попробуйте снова.');}
+ finally{demoLoading=false;if(button){button.disabled=false;button.textContent=label||'Попробовать 6 карт';}}
+}
 function startParty(mode,id){
  let queue;
  if(mode==='full')queue=mainKeys.flatMap(key=>decks[key].map((_,i)=>({deck:key,index:i})));
