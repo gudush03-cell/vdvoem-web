@@ -21,6 +21,7 @@ body:has(#playView:not([hidden]))>.floating-nav{display:none}
 .flow-sheet .floating-nav{position:sticky;left:auto;right:auto;top:0;justify-content:flex-end;padding:12px 14px;margin:0;max-width:none;background:#251720f2;z-index:3;border-bottom:1px solid #ffffff0c}
 .flow-sheet main,.flow-sheet #loginView{width:100%;max-width:none;min-height:0;margin:0;padding:22px clamp(16px,5vw,28px) 28px;border:0;border-radius:0;background:transparent;box-shadow:none}
 .flow-sheet .auth-panel{margin:0;padding:0;border:0;background:none;box-shadow:none;max-width:none}.flow-sheet .purchase-top,.flow-sheet .ornament-heart,.flow-sheet #backHome{display:none}
+.flow-sheet #loginView:not([hidden]){display:flex;align-items:center;justify-content:center;min-height:min(620px,calc(100dvh - 105px))}.flow-sheet #loginView .auth-panel{width:100%;margin:auto}
 .flow-sheet h1,.flow-sheet #result h2{font:400 clamp(28px,7vw,38px)/1.22 Prata,Georgia,serif!important;letter-spacing:-.04em;margin:0 0 12px!important}
 .flow-sheet p{font-size:13px;line-height:1.55}.flow-sheet #result p{margin:8px auto 22px;max-width:26ch}.flow-sheet #telegramLogin{min-width:0;max-width:100%;overflow:hidden}.flow-sheet iframe{max-width:100%}
 .flow-sheet .price{font-size:34px;margin:16px 0 5px}.flow-sheet .payment-help{font-size:11px;line-height:1.5}.flow-sheet #terms{min-width:0;margin:16px 0;font-size:12px}.flow-sheet #terms legend{font-size:12px}.flow-sheet #terms label{padding:8px 0}.flow-sheet #accountEntry{margin:18px auto!important}.flow-sheet #message{margin-top:14px}
