@@ -3,16 +3,16 @@ const API='https://perceptive-patience-production-79bfb421.up.railway.app/api/ga
 const keys=['laugh','know','unsaid','inside','mend','choose','scene','silent','midnight','exhale'];
 const mainKeys=keys.slice(0,6);
 const descriptions={
- laugh:'Абсурд и смешные истории. Выдумывайте, шутите и смейтесь вместе.',
- know:'Проверяемые догадки о партнёре. Узнайте, насколько хорошо вы друг друга знаете.',
- unsaid:'Личные истории и признания. То, о чём не всегда находится повод поговорить.',
- inside:'Близость и чувства. Вопросы, которые помогают услышать друг друга.',
- mend:'Бережные разговоры о конфликтах. Ищите общий язык без обвинений.',
- choose:'Игровые выборы и действия. Решайте, пробуйте и удивляйте друг друга.',
- scene:'Совместные сценарии. Представьте, как вы поступили бы вдвоём.',
- silent:'Невербальная забота. В колоде 12 заданий: каждому выпадут 3 случайных.',
- midnight:'Флирт и желания при взаимном согласии. Перед началом ответят оба игрока.',
- exhale:'Разнообразные способы завершить игру. Одна случайная карта для двоих.'
+ laugh:'Отвечайте на вопросы, придумывайте смешные истории и смейтесь вместе.',
+ know:'Угадайте ответ друг друга, затем сравните с настоящим.',
+ unsaid:'Делитесь личными историями и тем, о чём редко говорите.',
+ inside:'Говорите о близости и чувствах в своём темпе.',
+ mend:'Обсуждайте сложные моменты без обвинений, слушайте друг друга.',
+ choose:'Каждый выбирает вариант и объясняет почему. Задание можно пропустить.',
+ scene:'Представьте ситуацию и обсудите, как поступили бы вдвоём.',
+ silent:'Каждый по очереди смотрит три своих задания. Выполняйте их незаметно.',
+ midnight:'Открывайте только по взаимному согласию. Можно отказаться или остановиться.',
+ exhale:'Одна общая финальная карта: ответьте на неё оба.'
 };
 const lengths=[20,20,20,20,20,20,10,12,20,6];
 const meta={
@@ -69,6 +69,7 @@ function loadProgress(){
   const p=saved?.party;
   if(saved?.version!==1||!p||!Array.isArray(p.queue)||!Number.isInteger(p.index)||
      p.index<0||p.index>=p.queue.length||![1,2].includes(p.player)||
+     (p.pendingDeckIntro!=null&&!mainKeys.includes(p.pendingDeckIntro))||
      !p.skips||![0,1].includes(p.skips[1])||![0,1].includes(p.skips[2])||
      p.queue.some(pointer=>!keys.includes(pointer.deck)||!Number.isInteger(pointer.index)||
        pointer.index<0||pointer.index>=decks[pointer.deck].length))return;
@@ -96,7 +97,7 @@ function tile(id,i,active){
  face.append(count,emoji,name,hint);el.append(back,mid,face);return el;
 }
 
-function describeDeck(id){
+function describeDeck(id,{startLabel=null,onStart=null,backLabel='Назад к колодам',onBack=null}={}){
  const info=meta[id];if(!info)return;
  const dialog=document.createElement('dialog');dialog.className='deck-description';
  const content=document.createElement('div');content.className='deck-description-inner';
@@ -105,12 +106,14 @@ function describeDeck(id){
  const description=document.createElement('p');description.textContent=descriptions[id];
  const count=document.createElement('small');count.textContent=lengths[keys.indexOf(id)]+' карточек';
  const row=document.createElement('div');row.className='deck-description-actions';
- const start=document.createElement('button');start.type='button';start.className='btn';start.textContent=id==='silent'?'Показать задания':id==='exhale'?'Вытянуть карту':'Начать играть';
- const cancel=document.createElement('button');cancel.type='button';cancel.className='btn secondary';cancel.textContent='Назад к колодам';
- start.addEventListener('click',()=>{dialog.close();dialog.remove();selectDeck(id);});
- cancel.addEventListener('click',()=>dialog.close());
+ const start=document.createElement('button');start.type='button';start.className='btn';start.textContent=startLabel||(id==='silent'?'Показать задания':id==='exhale'?'Вытянуть карту':'Начать играть');
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='btn secondary';cancel.textContent=backLabel;
+ const back=()=>{dialog.close();onBack?.();};
+ start.addEventListener('click',()=>{dialog.close();dialog.remove();(onStart||(()=>selectDeck(id)))();});
+ cancel.addEventListener('click',back);
  dialog.addEventListener('close',()=>dialog.remove());
- dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ dialog.addEventListener('cancel',event=>{event.preventDefault();back();});
+ dialog.addEventListener('click',event=>{if(event.target===dialog)back();});
  row.append(start,cancel);content.append(symbol,heading,description,count,row);dialog.append(content);
  document.body.append(dialog);dialog.showModal();
 }
@@ -121,6 +124,16 @@ function reveals(){
 }
 function populate(){ $('publicDecks').replaceChildren(...keys.map((k,i)=>tile(k,i,false)));$('privateDecks').replaceChildren(...keys.map((k,i)=>tile(k,i,true)));reveals();}
 function lobby(){if(!decks){showView('loginView');return;}aside=null;$('resumeBox').hidden=!party||!party.queue.length||party.index>=party.queue.length;showView('lobbyView');reveals();}
+function showPendingDeckIntro(){
+ const id=party?.pendingDeckIntro;
+ if(!id||!mainKeys.includes(id))return false;
+ describeDeck(id,{
+  startLabel:'Начать колоду',backLabel:'К выбору колод',
+  onStart:()=>{party.pendingDeckIntro=null;aside=null;saveProgress();render();showView('playView');},
+  onBack:()=>lobby()
+ });
+ return true;
+}
 function nextPlayer(){party.player=party.player===1?2:1;}
 function playerName(player){return player===1?'Девушка':'Парень';}
 function startDemo(){window.vdvoemTrack?.('demo_start',{source:'game_page'});party={mode:'demo',queue:demo.map((_,i)=>({demo:i})),index:0,player:1,skips:{1:1,2:1},secrets:null,seen:[]};aside=null;render();showView('playView');}
@@ -130,7 +143,7 @@ function startParty(mode,id){
  else if(mode==='quick')queue=shuffle(mainKeys.flatMap(key=>decks[key].map((_,i)=>({deck:key,index:i}))));
  else queue=decks[id].map((_,i)=>({deck:id,index:i}));
  const ids=shuffle(decks.silent.map((_,i)=>i));
- party={mode,deck:id||null,queue,index:0,player:1,skips:{1:1,2:1},secrets:{1:ids.slice(0,3),2:ids.slice(3,6)},seen:[]};
+ party={mode,deck:id||null,queue,index:0,player:1,skips:{1:1,2:1},secrets:{1:ids.slice(0,3),2:ids.slice(3,6)},seen:[],pendingDeckIntro:mode==='full'?mainKeys[0]:null};
  aside=null;startSecrets('start');
 }
 function selectDeck(id){
@@ -158,7 +171,10 @@ function finishSecrets(){
  $('secretList').replaceChildren();
  if(privateStage.player===1){privateStage.player=2;handoff();return;}
  const step=privateStage;privateStage=null;
- if(step.reason==='start'&&party.mode!=='silent'){render();showView('playView');return;}
+ if(step.reason==='start'&&party.mode!=='silent'){
+  if(showPendingDeckIntro())return;
+  render();showView('playView');return;
+ }
  if(step.returnTo==='playView'&&party.queue.length){render();showView('playView');return;}
  lobby();
 }
@@ -204,7 +220,11 @@ function advance(skipped=false){
  if(aside?.kind==='exhale'){aside=null;finish(true);return;}
  if(aside?.kind==='scene'){aside=null;if(skipped)nextPlayer();render();return;}
  if(party.index===party.queue.length-1){party.index++;finish(false);return;}
- party.index++;nextPlayer();render();
+ const previousDeck=party.queue[party.index]?.deck;
+ party.index++;nextPlayer();
+ const nextDeck=party.queue[party.index]?.deck;
+ if(party.mode==='full'&&nextDeck!==previousDeck){party.pendingDeckIntro=nextDeck;saveProgress();showPendingDeckIntro();return;}
+ render();
 }
 function skip(){
  if(!party||aside?.kind==='exhale'||!party.skips[party.player])return;
@@ -272,7 +292,7 @@ function wire(){
   finally{clearTimeout(timeout);button.disabled=false;button.textContent='Открыть полную игру';}
  });
  document.querySelectorAll('[data-mode]').forEach(el=>el.addEventListener('click',()=>startParty(el.dataset.mode)));
- $('resumeButton').addEventListener('click',()=>{if(!party?.queue.length)return lobby();aside=null;render();showView('playView');});
+ $('resumeButton').addEventListener('click',()=>{if(!party?.queue.length)return lobby();if(party.pendingDeckIntro)return showPendingDeckIntro();aside=null;render();showView('playView');});
  $('viewMyTasks').addEventListener('click',()=>selectDeck('silent'));
  $('lobbyExhale').addEventListener('click',exhale);
  $('logout').addEventListener('click',logout);
