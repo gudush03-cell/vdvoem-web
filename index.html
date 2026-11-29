@@ -718,17 +718,14 @@ html[data-account="member"] [data-guest]{display:none!important}
 #demoDialog:has(#purchasePanel:not([hidden])) .game-top{display:none}
 #demoDialog:has(#purchasePanel:not([hidden])) .game-shell{justify-content:center;background:radial-gradient(ellipse at 50% 0%,#8640637a,transparent 62%),linear-gradient(180deg,#1a101a,#100b12 70%,#20121c)}
 #purchasePanel{box-sizing:border-box;width:min(520px,calc(100% - 24px));max-width:520px;min-height:0;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:30px 24px;border:1px solid #f1a5be66;border-radius:26px;background:linear-gradient(145deg,#30202c,#1c141e);box-shadow:0 25px 80px #0008;flex-shrink:0}
-#purchasePanel .purchase-spark{font-size:52px;margin:0 0 7px}
-#purchasePanel .section-kicker{font-size:10px;margin:0 0 8px}
-#purchasePanel .display-heading{font-size:clamp(30px,7vw,42px);line-height:1.15}
-#purchasePanel>p:not(.section-kicker){font-size:13px;line-height:1.55;margin-top:12px}
-#purchasePanel .purchase-facts{gap:10px;margin:14px 0}
-#purchasePanel .purchase-facts span{font-size:8px}
+#purchasePanel .display-heading{font-size:clamp(32px,6vw,45px);line-height:1.2;margin:0 0 8px}
+#purchasePanel .display-heading:focus{outline:none}
+#purchasePanel>p{font-size:13px;line-height:1.55;margin:10px 0}
 #purchasePanel .purchase-price{padding:12px;margin:0 0 10px}
 #purchasePanel .purchase-terms{margin-top:8px!important;font-size:11px!important}
 #purchasePanel .next-button{min-height:50px;margin-top:10px}
 #purchasePanel .purchase-close{margin-top:8px}
-@media(max-height:700px){#purchasePanel{max-height:calc(100dvh - 16px);padding:16px 20px}#purchasePanel .purchase-facts{margin:9px 0}#purchasePanel .purchase-price{padding:9px}#purchasePanel .purchase-spark{display:none}}
+@media(max-height:700px){#purchasePanel{max-height:calc(100dvh - 16px);padding:20px}#purchasePanel .purchase-price{padding:9px}}
 </style>
 <script>
 try{if(sessionStorage.getItem('vdvoem.preview.token'))document.documentElement.dataset.account='checking';}catch{}
@@ -897,7 +894,7 @@ try{if(sessionStorage.getItem('vdvoem.preview.token'))document.documentElement.d
 <p class="demo-instruction" id="turnText" aria-live="polite">Сейчас ходит девушка. Прочитайте первую карту.</p>
 <button class="button button-primary next-button" id="nextCard" type="button">Следующая карта</button>
 </div>
-<section aria-labelledby="purchaseTitle" class="purchase-panel" hidden="" id="purchasePanel"><div aria-hidden="true" class="purchase-spark">✧</div><p class="section-kicker">6 / 6, ЗНАКОМСТВО СОСТОЯЛОСЬ</p><h2 class="display-heading" id="purchaseTitle" tabindex="-1">Это было только<br/><em>начало.</em></h2><p>Ещё больше вопросов и разговоров, которые хочется продолжать.</p><div class="purchase-price" aria-label="Стоимость полного доступа"><span>ПОЛНЫЙ ДОСТУП</span><strong>10 ₽</strong><small>Разовый платёж, без подписки</small></div><p class="purchase-terms">Полная веб-версия - <strong>10 ₽</strong>. <a href="./offer.html">Условия покупки</a></p><a class="button button-primary next-button" href="./secure-purchase.html?checkout_source=after_demo">Перейти к покупке, 10 ₽</a><a href="./secure-game.html" style="display:inline-block;margin:12px 0;color:#ffd6e3;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:5px">У меня уже есть игра - войти</a><button class="button button-quiet purchase-close" data-close-purchase="" type="button">Вернуться на сайт</button></section>
+<section aria-labelledby="purchaseTitle" class="purchase-panel" hidden="" id="purchasePanel"><h2 class="display-heading" id="purchaseTitle" tabindex="-1">Полная версия</h2><p>168 цифровых карточек в 10 колодах</p><div class="purchase-price" aria-label="Стоимость полного доступа"><span>ПОЛНЫЙ ДОСТУП</span><strong>10 ₽</strong><small>Разовый платёж, без подписки</small></div><p class="purchase-terms">Одна покупка для сайта и Mini App.</p><a class="button button-primary next-button" href="./secure-purchase.html?checkout_source=after_demo">Перейти к покупке, 10 ₽</a><a href="./secure-game.html" style="display:inline-block;margin:12px 0;color:#ffd6e3;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:5px">Уже купили? Открыть игру</a><button class="button button-quiet purchase-close" data-close-purchase="" type="button">Вернуться на сайт</button></section>
 </div></dialog>
 <script>// Bind interface only when the full HTML has been parsed.
 (function () {
