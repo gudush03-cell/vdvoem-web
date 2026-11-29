@@ -10,7 +10,7 @@ const descriptions={
  mend:'Обсуждайте сложные моменты без обвинений, слушайте друг друга.',
  choose:'Каждый выбирает вариант и объясняет почему. Задание можно пропустить.',
  scene:'Представьте ситуацию и обсудите, как поступили бы вдвоём.',
- silent:'Каждый по очереди смотрит три своих задания. Выполняйте их незаметно.',
+ silent:'Открывайте по одной карте. Тайные задания каждому выдаются только в полной партии или быстром старте.',
  midnight:'Открывайте только по взаимному согласию. Можно отказаться или остановиться.',
  exhale:'Одна общая финальная карта: ответьте на неё оба.'
 };
@@ -23,7 +23,7 @@ inside:['Внутри','💭','#d1c8df','Без масок'],
 mend:['Починим','🛠️','#d1dcc9','Услышать друг друга'],
 choose:['Выбирай','🎲','#eeb2a9','Смелые варианты'],
 scene:['Ситуация','🎭','#b7cde2','В любой момент'],
-silent:['Без слов','🤫','#d8d7d9','3 задания каждому'],
+silent:['Без слов','🤫','#d8d7d9','Тайная раздача в партии'],
 midnight:['После полуночи','🌙','#713647','По желанию обоих'],
 exhale:['Выдох','🌿','#dce9e6','Финал для двоих']
 };
@@ -255,7 +255,7 @@ function showPendingDeckIntro(){
  });
  return true;
 }
-function lobby(){if(!decks){showView('loginView');return;}aside=null;$('resumeBox').hidden=!party||!party.queue.length||party.index>=party.queue.length;showView('lobbyView');reveals();}
+function lobby(){if(!decks){showView('loginView');return;}aside=null;$('resumeBox').hidden=!party||!party.queue.length||party.index>=party.queue.length;const tasksUtility=$('tasksUtility');if(tasksUtility)tasksUtility.hidden=!party?.secrets;showView('lobbyView');reveals();}
 function nextPlayer(){party.player=party.player===1?2:1;}
 function playerName(player){return player===1?'Девушка':'Парень';}
 function startDemo(){window.vdvoemTrack?.('demo_start',{source:'game_page'});party={mode:'demo',queue:demo.map((_,i)=>({demo:i})),index:0,player:1,skips:{1:1,2:1},secrets:null,seen:[]};aside=null;render();showView('playView');}
@@ -264,16 +264,15 @@ function startParty(mode,id){
  if(mode==='full')queue=mainKeys.flatMap(key=>decks[key].map((_,i)=>({deck:key,index:i})));
  else if(mode==='quick')queue=shuffle(mainKeys.flatMap(key=>decks[key].map((_,i)=>({deck:key,index:i}))));
  else queue=decks[id].map((_,i)=>({deck:id,index:i}));
- const ids=shuffle(decks.silent.map((_,i)=>i));
- party={mode,deck:id||null,queue,index:0,player:1,skips:{1:1,2:1},secrets:{1:ids.slice(0,3),2:ids.slice(3,6)},seen:[],pendingDeckIntro:mode==='full'?mainKeys[0]:null};
- aside=null;startSecrets('start');
+ const ids=mode==='full'||mode==='quick'?shuffle(decks.silent.map((_,i)=>i)):[];
+ party={mode,deck:id||null,queue,index:0,player:1,skips:{1:1,2:1},secrets:ids.length?{1:ids.slice(0,3),2:ids.slice(3,6)}:null,seen:[],pendingDeckIntro:mode==='full'?mainKeys[0]:null};
+ aside=null;
+ if(party.secrets)startSecrets('start');
+ else{render();showView('playView');}
 }
 function selectDeck(id){
  if(!decks){location.assign('./secure-game.html?deck='+id);return;}
- if(id==='silent'){
-   if(party?.secrets)startSecrets('review');
-   else{const ids=shuffle(decks.silent.map((_,i)=>i));party={mode:'silent',deck:id,queue:[],index:0,player:1,skips:{1:1,2:1},secrets:{1:ids.slice(0,3),2:ids.slice(3,6)},seen:[]};startSecrets('start');}
- }else if(id==='exhale')exhale();
+ if(id==='exhale')exhale();
  else if(id==='midnight'){$('consent1').checked=false;$('consent2').checked=false;$('cancelConsent').textContent='Вернуться к колодам';showView('consentView');}
  else startParty('single',id);
 }
@@ -438,7 +437,7 @@ function wire(){
  $('switchAccount').addEventListener('click',()=>logout({switchAccount:true}));
  document.querySelectorAll('[data-mode]').forEach(el=>el.addEventListener('click',()=>startParty(el.dataset.mode)));
  $('resumeButton').addEventListener('click',resumeParty);
- $('viewMyTasks').addEventListener('click',()=>selectDeck('silent'));
+ $('viewMyTasks').addEventListener('click',()=>startSecrets('review'));
  $('lobbyExhale').addEventListener('click',exhale);
  $('logout').addEventListener('click',logout);
  $('revealTasks').addEventListener('click',showSecrets);
