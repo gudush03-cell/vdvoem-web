@@ -34,3 +34,9 @@ body.purchase-page{display:block;padding:0;min-height:100dvh}
 .page .play-shell{max-width:680px}.page .play-top{margin-top:4px}.page .paper{min-height:clamp(320px,52dvh,540px)}
 @media(max-width:600px){.floating-nav{top:max(10px,env(safe-area-inset-top))}.page{width:calc(100% - 24px)}.flow-sheet{border-radius:22px;max-height:calc(100dvh - 16px)}.flow-sheet main,.flow-sheet #loginView{padding:20px 18px 24px}.hero-inner{padding-top:12px!important}.paper-inner{padding:24px 0}.play-tools .btn{min-height:44px}.brand-ticker{font-size:9px}main>.hero{padding-top:30px}.bar{min-height:0}.game-content{padding-inline:14px}.game-dialog .next-button{min-height:50px;font-size:15px}.flow-sheet #terms input{width:20px;height:20px}.flow-sheet #purchaseOffer>p{font-size:12px}.flow-sheet #loginView .hint{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.flow-sheet[open]{animation:sheet-enter .32s cubic-bezier(.2,.8,.2,1)}.floating-nav{animation:dock-enter .55s ease both}.touch-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s}.touch-reveal.is-visible{opacity:1;transform:none}button:active,.button:active,.btn:active{transform:scale(.975)!important;transition:transform .12s}@keyframes sheet-enter{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}@keyframes dock-enter{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}}
+
+
+/* Reduce GPU work on touch devices, especially older phones. */
+@media (pointer: coarse){
+  .floating-nav a{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
