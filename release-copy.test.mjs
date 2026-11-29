@@ -21,7 +21,8 @@ test('public copy uses Telegram-linked entitlement, not purchase codes',()=>{
 });
 
 test('FAQ and seller notice match the offer and linked privacy policy',()=>{
- assert.match(home,/10 ₽/);
+ assert.match(home,/699 ₽/);
+ assert.match(home,/СТАРТ ПРОДАЖ[\s\S]*<del>1 399 ₽<\/del>[\s\S]*<strong>699 ₽<\/strong>/);
  assert.match(home,/Robokassa/);
  assert.match(home,/href="\.\/offer\.html#refund"/);
  assert.match(home,/href="\.\/privacy\.html"/);
@@ -30,7 +31,7 @@ test('FAQ and seller notice match the offer and linked privacy policy',()=>{
  assert.match(offer,/Гудушаури Даниил Николаевич/);
  assert.match(offer,/231216001846/);
  assert.match(privacy,/Telegram ID/);
- assert.match(offer,/10 ₽ на сайте/);
+ assert.match(offer,/699 ₽ на сайте/);
  assert.match(offer,/Подтверждённая покупка Robokassa или Telegram Stars/);
  assert.match(offer,/Telegram ID/);
  assert.match(offer,/\.\/privacy\.html/);

@@ -36,6 +36,7 @@ const landingResponse=await getWithRetry(website+'/');
 const landing=await landingResponse.text();
 assert.match(landing,/secure-purchase\.html/);
 assert.match(landing,/secure-game\.html/);
+assert.match(landing,/СТАРТ ПРОДАЖ[\s\S]*1 399 ₽[\s\S]*699 ₽/);
 assert.doesNotMatch(landing,/href="\.\/purchase\.html"/);
 assert.doesNotMatch(landing,/href="\.\/game\.html/);
 console.log('PASS homepage account-bound purchase and deck routes');
@@ -57,7 +58,7 @@ console.log('PASS protected client script');
 const cloudflareWebsite='https://vdvoem-web.pages.dev';
 for(const path of ['/','/secure-game.html','/secure-purchase.html','/offer.html','/privacy.html','/app-secure.js']){
   const body=await getPublishedText(cloudflareWebsite+path,
-    path==='/offer.html'?/10 ₽/:path==='/privacy.html'?/Политика обработки персональных данных/:/[\\s\\S]/);
+    path==='/offer.html'?/699 ₽/:path==='/privacy.html'?/Политика обработки персональных данных/:/[\\s\\S]/);
   if(path==='/') {
     assert.match(body,/secure-purchase\.html/);
     assert.match(body,/secure-game\.html/);
@@ -69,7 +70,7 @@ for(const path of ['/','/secure-game.html','/secure-purchase.html','/offer.html'
   } else if(path==='/app-secure.js'){
     assert.match(body,/\/api\/account\/card/);
   } else if(path==='/offer.html'){
-    assert.match(body,/10 ₽/);
+    assert.match(body,/699 ₽/);
     assert.match(body,/privacy\.html/);
     assert.doesNotMatch(body,/Это проект оферты|Цена в рублях будет показана/);
   } else if(path==='/privacy.html'){
@@ -82,8 +83,8 @@ for(const path of ['/','/secure-game.html','/secure-purchase.html','/offer.html'
 }
 
 
-const legal=await getPublishedText(website+'/offer.html',/10 ₽/);
-assert.match(legal,/10 ₽/);
+const legal=await getPublishedText(website+'/offer.html',/699 ₽/);
+assert.match(legal,/699 ₽/);
 const privacy=await getPublishedText(website+'/privacy.html',/Политика обработки персональных данных/);
 assert.match(privacy,/Политика обработки персональных данных/);
 console.log('PASS original site legal pages');
@@ -91,7 +92,7 @@ console.log('PASS original site legal pages');
 const health=await getWithRetry(backend+'/health');
 const status=await health.json();
 assert.equal(status.status,'ok');
-assert.equal(status.price_rub,10,'Temporary real checkout price must match the published site');
+assert.equal(status.price_rub,699,'Real checkout price must match the published site');
 assert.equal(status.checkout_mode,'live','Real checkout should be open');
 assert.equal(status.payments_enabled,true,'Robokassa checkout should be enabled');
 assert.equal(status.database_initialized,true);
