@@ -82,7 +82,7 @@
     function show() {
       if(banner)return;
       banner=document.createElement('aside');
-      banner.setAttribute('aria-label','Настройки статистики');
+      banner.setAttribute('aria-label','Согласие на сбор статистики');
       Object.assign(banner.style,{position:'fixed',bottom:'max(12px, env(safe-area-inset-bottom))',left:'12px',right:'12px',maxWidth:'440px',
         zIndex:'999',margin:'auto',padding:'14px 16px',borderRadius:'14px',background:'#251922',border:'1px solid #77485d',color:'#ffedf6',
         boxShadow:'0 8px 32px #0008',font:'14px/1.5 system-ui,sans-serif'});
@@ -109,14 +109,6 @@
         banner.append(button);
       }
       document.body.append(banner);
-    }
-    const footer=document.querySelector('footer');
-    if(footer){
-      const button=document.createElement('button');button.type='button';button.textContent='Настройки статистики';
-      Object.assign(button.style,{color:'inherit',background:'none',border:0,textDecoration:'underline',cursor:'pointer',
-        padding:'8px',font:'12px system-ui,sans-serif'});
-      button.addEventListener('click',show);
-      footer.append(button);
     }
     if(choice()===null)show();
   }
