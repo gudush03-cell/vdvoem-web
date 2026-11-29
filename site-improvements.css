@@ -1,0 +1,23 @@
+/* Compact mobile deck catalog and the physical "Not Today" card preview. */
+.rules-section .rule-not-today{display:grid!important;grid-template-columns:minmax(0,1fr) 112px;gap:16px;align-items:center}
+.not-today-copy{min-width:0}
+.not-today-copy .rule-static-head{align-items:center}
+.not-today-copy>p{margin:10px 0 0 65px!important}
+.not-today-copy>small{display:block;margin:9px 0 0 65px;color:#f3abc4;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.not-today-visual{width:112px;aspect-ratio:420/640;margin:0;justify-self:end;overflow:hidden;border:1px solid #e9aac15c;border-radius:13px;background:#110d12;box-shadow:0 8px 20px #0005}
+.not-today-visual img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){
+  .rules-section .rule-not-today{grid-template-columns:minmax(0,1fr) 92px;gap:11px;padding:15px!important}
+  .not-today-copy>p{margin-left:58px!important;font-size:11px!important;line-height:1.5!important}
+  .not-today-copy>small{margin-left:58px;font-size:8px}
+  .not-today-visual{width:92px;border-radius:11px}
+}
+@media(max-width:590px){
+  .decks-grid .deck-tile{height:144px!important;min-height:144px!important;margin:2px!important;padding:0!important}
+  .decks-grid .deck-tile .deck-face{box-sizing:border-box;width:100%;height:100%!important;min-height:0!important;padding:10px 9px 9px!important;border-radius:15px!important}
+  .decks-grid .deck-tile .stack-leaf{border-radius:15px!important}
+  .decks-grid .deck-tile .deck-index{font-size:7px!important;letter-spacing:.08em!important}
+  .decks-grid .deck-tile .deck-mark{font-size:29px!important;line-height:1!important}
+  .decks-grid .deck-tile strong{min-height:0!important;margin: auto 0 3px!important;font-size:12px!important;line-height:1.15!important}
+  .decks-grid .deck-tile .deck-hint{margin:3px 0 0!important;font-size:8px!important;line-height:1.2!important}
+}

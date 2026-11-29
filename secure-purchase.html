@@ -220,7 +220,7 @@ p{color:#f1e0e7}.price{line-height:1.2;margin:14px 0 4px}h1{margin-bottom:5px}#p
       </details>
     </section>
   <section id="accountEntry" aria-label="Вход покупателя" style="text-align:center;margin:20px auto">
-    <p id="loginPrompt">Войдите через Telegram для покупки.</p>
+    <p id="loginPrompt">Войдите через Telegram для покупки.</p><p id="loginExplanation" class="payment-description">Вход привяжет покупку к вашему Telegram ID. Доступ откроется после подтверждения оплаты.</p>
     <div id="telegramLogin" style="display:flex;justify-content:center;min-height:42px"></div>
     <p id="telegramStatus" role="status" aria-live="polite"></p><button id="retryAccount" class="account-retry" type="button" hidden>Повторить проверку</button>
   </section>
@@ -269,7 +269,7 @@ const accountEntry=document.getElementById('accountEntry');
 const purchaseOffer=document.getElementById('purchaseOffer');
 const purchaseHelp=document.getElementById('purchaseHelp');
 const telegramLogin=document.getElementById('telegramLogin');
-const loginPrompt=document.getElementById('loginPrompt');
+const loginPrompt=document.getElementById('loginPrompt');const loginExplanation=document.getElementById('loginExplanation');
 const terms=document.getElementById('terms');
 const offerAccepted=document.getElementById('offerAccepted');
 const privacyRead=document.getElementById('privacyRead');
@@ -290,7 +290,7 @@ function showCheckoutAccess(){
  document.documentElement.dataset.telegramAuthenticated=String(accountVerified);
  document.documentElement.dataset.purchaseVerified='false';
  accountEntry.hidden=false;purchaseOffer.hidden=false;purchaseHelp.hidden=false;result.hidden=true;
- telegramLogin.hidden=accountVerified||hasToken();loginPrompt.hidden=accountVerified;
+ telegramLogin.hidden=accountVerified||hasToken();loginPrompt.hidden=accountVerified;loginExplanation.hidden=accountVerified;
  telegramStatus.dataset.state=accountVerified?'success':'';
  telegramStatus.textContent=accountVerified?`Вход выполнен · ${accountLabel||'Telegram'}`:'';
  buy.hidden=!accountVerified||Boolean(currentOrder);
