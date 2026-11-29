@@ -28,7 +28,11 @@ test('checkout keeps account success calm and puts legal links in the footer', (
   assert.doesNotMatch(html, /Покупка для этого аккаунта не найдена|Нужен другой аккаунт\?|Создаём заказ/);
   assert.match(html, /id="telegramStatus"[^>]*role="status"/);
   assert.match(script, /Вход выполнен · \$\{accountLabel/);
-  assert.match(html, /class="payment-help purchase-documents"[\s\S]*Публичная оферта[\s\S]*Политика обработки данных[\s\S]*Условия возврата/);
+  const documents=html.match(/<nav class="payment-help purchase-documents"[\s\S]*?<\/nav>/)?.[0]||'';
+  assert.ok(documents,'purchase documents navigation must exist');
+  assert.match(documents,/href="\.\/offer\.html"[^>]*>Публичная оферта/);
+  assert.match(documents,/href="\.\/privacy\.html"[^>]*>Политика обработки данных/);
+  assert.equal((documents.match(/<a\b/g)||[]).length,2,'only offer and privacy links belong on the purchase screen');
   assert.match(html, /purchase-price-card/);
 });
 
