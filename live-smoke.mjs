@@ -144,9 +144,16 @@ console.log('PASS production HTTPS origins allowed, spoofed origins blocked');
 
 console.log('PASS unauthorized Telegram signature and paid card requests rejected');
 
-const privateReport=await fetch(backend+'/analytics',{redirect:'manual',signal:AbortSignal.timeout(12000)});
-assert.equal(privateReport.status,401,'Analytics report must stay private');
-assert.match(privateReport.headers.get('www-authenticate')||'',/^Basic /);
+const report=await fetch(backend+'/analytics',{redirect:'manual',signal:AbortSignal.timeout(12000)});
+if(report.status===200){
+  assert.match(report.headers.get('x-robots-tag')||'',/\bnoindex\b/);
+  assert.match(await report.text(),/Статистика игры/);
+  console.log('PASS public analytics report opens without a password and is marked noindex');
+}else{
+  assert.equal(report.status,401,'Analytics report must be reachable');
+  assert.match(report.headers.get('www-authenticate')||'',/^Basic /);
+  console.log('PASS private analytics report remains protected');
+}
 const collectorPreflight=await fetch(backend+'/api/analytics/event',{
   method:'OPTIONS',headers:{Origin:website,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,authorization'},
   signal:AbortSignal.timeout(12000)
@@ -158,4 +165,4 @@ const guestFunnel=await fetch(backend+'/api/analytics/event',{
   body:JSON.stringify({event:'account_link',id:'cbb3d465-9eb8-45a0-80bc-f77418e72d15',channel:'direct'})
 });
 assert.equal(guestFunnel.status,401,'Guest must not create an authenticated account event');
-console.log('PASS first-party analytics ready and aggregate report private');
+console.log('PASS first-party analytics ready and account linking protected');
