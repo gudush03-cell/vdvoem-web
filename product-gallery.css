@@ -1,38 +1,27 @@
+/* One compact, low-weight presentation image keeps all four product photos together. */
 .warm-product-gallery {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  align-items: start !important;
-  gap: clamp(12px, 2vw, 22px) !important;
-  max-width: 1180px !important;
-  margin-inline: auto !important;
-  overflow: visible !important;
-  filter: none !important;
-}
-
-.warm-product-gallery .warm-product-photo {
-  display: flex !important;
-  min-width: 0;
-  flex-direction: column;
-  align-self: start;
-  margin: 0 !important;
-  padding: clamp(8px, 1.3vw, 14px) !important;
+  display: block !important;
+  width: min(100%, 640px) !important;
+  max-width: 640px !important;
+  margin: 20px auto 0 !important;
   overflow: hidden;
   border: 1px solid #f2b4c338 !important;
-  border-radius: 23px !important;
-  background: linear-gradient(145deg, #30202b, #1b151d) !important;
+  border-radius: clamp(15px, 2vw, 24px) !important;
+  background: #f1e8e0 !important;
   box-shadow: 0 18px 48px #0004;
+  filter: none !important;
 }
 
 .warm-product-photo-link {
   display: block;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: inherit;
   line-height: 0;
 }
 
 .warm-product-photo-link:focus-visible {
   outline: 3px solid #ffd9e5;
-  outline-offset: 4px;
+  outline-offset: -4px;
 }
 
 .warm-product-photo-link img {
@@ -40,22 +29,95 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  aspect-ratio: auto;
+  aspect-ratio: 1100 / 784;
   object-fit: contain;
   object-position: center;
 }
 
-.warm-product-gallery .warm-product-photo figcaption {
-  display: block;
-  min-height: 0;
-  padding: 13px 8px 2px !important;
-  color: #f0c0d1 !important;
-  background: transparent !important;
-  font-size: 10px !important;
+.deck-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(190px, .72fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 46px);
+  width: min(100%, 940px);
+  margin: 0 auto clamp(26px, 4vw, 42px);
+}
+
+.deck-sample-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 286px;
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(20px, 3vw, 32px);
+  overflow: hidden;
+  border: 1px solid #fff8;
+  border-radius: 23px;
+  background: radial-gradient(ellipse at 78% 8%, #f6dfca, transparent 47%), linear-gradient(145deg, #f2dcc6, #e8c9ae);
+  color: #2a2025;
+  box-shadow: 0 4px 0 #fff8 inset, 0 18px 38px #0003;
+}
+
+.deck-sample-card::after {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #4b30301c;
+  border-radius: 16px;
+  content: "";
+  pointer-events: none;
+}
+
+.deck-sample-meta,
+.deck-sample-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #544349;
+  font-size: 9px;
   font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: .15em !important;
-  text-align: center;
+  letter-spacing: .13em;
+}
+
+.deck-sample-card h3 {
+  max-width: 16ch;
+  margin: auto 0 13px;
+  font: 500 clamp(25px, 3.4vw, 38px)/1.04 var(--serif, Georgia), Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.deck-sample-card > p {
+  max-width: 48ch;
+  margin: 0 0 22px;
+  font-size: clamp(13px, 1.4vw, 16px);
+  line-height: 1.55;
+}
+
+.deck-sample-footer {
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid #523f3c30;
+}
+
+.deck-sample-footer span:last-child {
+  color: #9d496a;
+  font-size: 17px;
+}
+
+.deck-sample-note .section-kicker {
+  display: block;
+  margin: 0 0 9px;
+  color: #f1a1ba;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+.deck-sample-note p {
+  max-width: 29ch;
+  margin: 0;
+  color: #e6d2dc;
+  font-size: clamp(13px, 1.5vw, 16px);
+  line-height: 1.65;
 }
 
 /* Tie the sample cards in the hero to the photographed black and rose deck design. */
@@ -91,33 +153,62 @@
   }
 
   .warm-product-photo-link:hover img {
-    transform: scale(1.025);
+    transform: scale(1.015);
   }
 }
 
 @media (max-width: 650px) {
   .warm-product-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    width: 100% !important;
+    margin-top: 13px !important;
+    border-radius: 15px !important;
   }
 
-  .warm-product-gallery .warm-product-photo {
-    padding: 7px !important;
-    border-radius: 17px !important;
+  .deck-sample {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 23px;
+    margin-bottom: 29px;
   }
 
-  .warm-product-photo-link {
-    border-radius: 11px;
+  .deck-sample-card {
+    min-height: 235px;
+    padding: 19px;
+    border-radius: 18px;
   }
 
-  .warm-product-gallery .warm-product-photo--front,
-  .warm-product-gallery .warm-product-photo--cards {
-    grid-column: 1 / -1;
+  .deck-sample-card::after {
+    inset: 6px;
+    border-radius: 13px;
   }
 
-  .warm-product-gallery .warm-product-photo figcaption {
-    padding: 10px 5px 1px !important;
-    font-size: 8px !important;
-    letter-spacing: .11em !important;
+  .deck-sample-card h3 {
+    margin-top: auto;
+    margin-bottom: 10px;
+    font-size: clamp(24px, 7vw, 31px);
+  }
+
+  .deck-sample-card > p {
+    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .deck-sample-footer {
+    padding-top: 10px;
+  }
+
+  .deck-sample-note {
+    padding-inline: 2px;
+  }
+
+  .deck-sample-note .section-kicker {
+    margin-bottom: 5px;
+  }
+
+  .deck-sample-note p {
+    max-width: 38ch;
+    font-size: 12px;
+    line-height: 1.5;
   }
 }
