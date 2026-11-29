@@ -54,7 +54,7 @@
   overflow: hidden;
   border: 1px solid #fff8;
   border-radius: 23px;
-  background: radial-gradient(ellipse at 78% 8%, #f6dfca, transparent 47%), linear-gradient(145deg, #f2dcc6, #e8c9ae);
+  background: radial-gradient(ellipse at 78% 8%, #eee9f4, transparent 47%), linear-gradient(145deg, #e4ddec, #d1c8df);
   color: #2a2025;
   box-shadow: 0 4px 0 #fff8 inset, 0 18px 38px #0003;
 }
