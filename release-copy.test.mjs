@@ -62,7 +62,7 @@ test('home header has the requested guest links and one signed-in action',()=>{
 });
 
 test('free demo header uses the brand logo and a home action',()=>{
- assert.match(home,/<div class="game-top"><a class="game-brand" href="#top"[^>]*><img src="\.\/brand\.png"/);
+ assert.match(home,/<div class="game-top"><a class="game-brand" href="#top"[^>]*><picture class="optimized-picture"><source type="image\/webp" srcset="\.\/brand\.webp"><img src="\.\/brand\.png"/);
  assert.match(home,/<button aria-label="На главную" class="demo-home" id="closeDemo"[^>]*>На главную<\/button>/);
 });
 
