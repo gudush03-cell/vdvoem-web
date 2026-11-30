@@ -22,15 +22,55 @@
   .decks-grid .deck-tile .deck-hint{margin:3px 0 0!important;font-size:8px!important;line-height:1.2!important}
 }
 
-/* Subtle editorial dividers echo the site's ticker and add a restrained gold accent. */
-.section-divider{position:relative;z-index:1;overflow:hidden;margin:clamp(18px,3vw,32px) 0;border-block:1px solid #d7bd8b30;background:linear-gradient(90deg,#ffffff03,#d7bd8b08,#ffffff03)}
-.section-divider-track{display:flex;align-items:center;gap:clamp(28px,5vw,68px);width:max-content;padding:13px 0;animation:section-divider-scroll 38s linear infinite;will-change:transform}
-.section-divider-track span{color:#e8b6c8;font-size:10px;font-weight:800;letter-spacing:.19em;white-space:nowrap}
-.section-divider-track .divider-gold{color:#dbc89c}
-.section-divider-track i{color:#d7bd8b;font-size:11px;font-style:normal}
+/* One gold marquee system shared by the hero, section dividers, and footer. */
+.eyebrow-rule{width:clamp(24px,3.2vw,40px);background:linear-gradient(90deg,transparent,#c9a86d 26%,#f4e3b8 50%,#c9a86d 74%,transparent);box-shadow:0 0 10px #d7bd8b62}
+.decks-grid .deck-tile .deck-mark{font-size:52px!important;filter:drop-shadow(0 2px 8px #d9bd8b2e)}
+.decks-grid .deck-tile .deck-index{transform:translateX(5px)}
+.decks-grid .deck-tile strong,.decks-grid .deck-tile .deck-hint{width:100%;text-align:center}
+.decks-grid .deck-tile:hover .deck-mark{filter:drop-shadow(0 2px 10px #e4c88670)}
+.section-divider,.ticker,.brand-ticker{position:relative;z-index:1;display:block;box-sizing:border-box;width:calc(100% - clamp(40px,10vw,140px));max-width:var(--max);margin-inline:auto;overflow:hidden;border-block:1px solid #d7bd8b65!important;background:linear-gradient(90deg,transparent,#d7bd8b0b 18%,#e8d49f16 50%,#d7bd8b0b 82%,transparent)!important;box-shadow:0 0 24px #d7bd8b0b!important;padding:0!important}
+.section-divider{margin-block:clamp(20px,3vw,30px)}
+.section-divider-track,.ticker-track,.brand-ticker-track{display:flex;align-items:center;justify-content:flex-start;gap:clamp(22px,4vw,50px);width:max-content;min-width:max-content;margin:0;padding:13px 0;white-space:nowrap;animation:section-divider-scroll 38s linear infinite;will-change:transform}
+.section-divider-track span,.ticker span,.brand-ticker span{display:inline-block;flex:0 0 auto;color:#f0a4bf;font-size:10px;font-weight:800;letter-spacing:.19em;white-space:nowrap;text-shadow:0 0 11px #d7bd8b3b}
+.section-divider-track .divider-gold,.ticker .ticker-gold,.brand-ticker .ticker-gold{color:#e4ca91;text-shadow:0 0 12px #dbc58c42}
+.section-divider-track i,.ticker-track i,.brand-ticker-track i{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:8px;height:12px;margin:0;color:#e5cb91;background:none!important;box-shadow:none!important;font-size:11px;font-style:normal;text-shadow:0 0 9px #f1dbad70}
+.section-divider::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 39%,#fff2d40a 49%,#fff2d421 50%,#fff2d40a 51%,transparent 61%);transform:translateX(-110%);animation:section-divider-sheen 9s ease-in-out infinite}
 @keyframes section-divider-scroll{to{transform:translateX(-50%)}}
+@keyframes section-divider-sheen{0%,62%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.rules-section,.audience-section,.telegram-section,.faq-section,.footer{border-top:0!important}
+.rules-foot,.decks-bottom{border-top:0!important;padding-top:0!important}
+.rules-section{padding-bottom:82px!important}
+.decks-section{padding-top:54px!important}
+.rules-section+.section-divider{margin-block-start:12px;margin-block-end:22px}
+.section-divider+.intro-section{padding-block-start:clamp(54px,6vw,72px)}
+.demo-callout+.section-divider{margin-block-start:clamp(42px,5vw,56px);margin-block-end:22px}
+.section-divider+.product-section{padding-block-start:clamp(38px,4vw,52px)!important}
+.product-section{padding-block-end:72px!important}
+.product-section+.section-divider{margin-block-start:18px;margin-block-end:25px}
+.section-divider+.audience-section{padding-block-start:52px!important}
+.audience-section{padding-block-end:54px!important}
+.audience-section+.section-divider{margin-block:23px}
+.section-divider+.telegram-section{padding-block-start:38px!important}
+.telegram-section{padding-block-end:48px!important}
+.access-section{padding-bottom:48px!important}
+.faq-section{padding-block:44px 60px!important}
 
-/* Keep the card stack static on touch screens; desktop motion remains available. */
+/* Compact, individually captioned views of the four physical-game photos. */
+.warm-product-gallery{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(8px,1.2vw,14px);width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;overflow:visible;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.warm-product-gallery .product-shot{position:relative;display:block;aspect-ratio:1.55;min-width:0;margin:0;overflow:hidden;border:1px solid #e2c48a70;border-radius:15px;background:#191119;box-shadow:0 8px 22px #0005,0 0 18px #d7bd8b0c}
+.product-shot-link,.product-shot-window{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;line-height:0}
+.product-shot-link:focus-visible{outline:3px solid #f4dca7;outline-offset:-4px}
+.warm-product-gallery .product-shot img{position:absolute;left:0;top:0;display:block;width:200%;max-width:none;height:200%;object-fit:cover;object-position:center;aspect-ratio:auto;transform:none!important;filter:none;transition:transform .4s ease}
+.warm-product-gallery .product-shot--tl img,.warm-product-gallery .product-shot--tr img{height:228%}
+.warm-product-gallery .product-shot--tr img{left:-117%;width:217%}
+.warm-product-gallery .product-shot--bl img,.warm-product-gallery .product-shot--br img{height:204%;top:-104%}
+.warm-product-gallery .product-shot--br img{left:-117%;width:217%}
+.warm-product-gallery .product-shot figcaption{position:absolute;z-index:2;right:0;bottom:0;left:0;min-height:0;height:auto;padding:27px 11px 10px;background:linear-gradient(transparent,#130c11dd 80%)!important;color:#f4dba8;font-size:9px;font-weight:800;letter-spacing:.09em;text-align:left;text-shadow:0 1px 7px #000;line-height:1.35}
+.product-shot figcaption span{display:inline-block;margin-right:5px;color:#f29fba;font-size:8px;letter-spacing:.13em}
+.product-shot:hover img{transform:scale(1.025)!important}
+.product-section .product-bottom{display:none!important}
+
+/* Keep the card fan still on touch screens and avoid hover-only motion. */
 @media(max-width:760px),(hover:none) and (pointer:coarse){
   .decks-grid .deck-tile.dealt{animation:none!important}
   .decks-grid .deck-tile,.decks-grid .deck-tile.reveal,.decks-grid .deck-tile.reveal.in-view{opacity:1!important;transform:none!important;transition:none!important}
@@ -38,43 +78,32 @@
   .decks-grid .deck-tile:hover .deck-face,.decks-grid .deck-tile:nth-child(2n):hover .deck-face{transform:none!important;transition:none!important}
   .decks-grid .deck-tile:hover .stack-leaf-back,.decks-grid .deck-tile:nth-child(2n):hover .stack-leaf-back{transform:translate(4px,-5px) rotate(3deg)!important;transition:none!important}
   .decks-grid .deck-tile:hover .stack-leaf-middle,.decks-grid .deck-tile:nth-child(2n):hover .stack-leaf-middle{transform:translate(-3px,-2px) rotate(-2deg)!important;transition:none!important}
-  .section-divider-track{justify-content:center;gap:10px;width:100%;padding:11px 8px;animation:none;will-change:auto}
-  .section-divider-track span{font-size:8px;letter-spacing:.11em}
-  .section-divider-track span:nth-of-type(n+3),.section-divider-track i:nth-of-type(n+3){display:none}
 }
-
-/* Refined gold accents, aligned separators, and a restrained luminous finish. */
-.eyebrow-rule{width:clamp(24px,3.2vw,40px);background:linear-gradient(90deg,transparent,#c9a86d 26%,#f4e3b8 50%,#c9a86d 74%,transparent);box-shadow:0 0 10px #d7bd8b62}
-.decks-grid .deck-tile .deck-mark{font-size:52px!important;filter:drop-shadow(0 2px 8px #d9bd8b2e)}
-.decks-grid .deck-tile .deck-index{transform:translateX(5px)}
-.decks-grid .deck-tile strong,.decks-grid .deck-tile .deck-hint{width:100%;text-align:center}
-.decks-grid .deck-tile:hover .deck-mark{filter:drop-shadow(0 2px 10px #e4c88670)}
-.section-divider{width:calc(100% - clamp(40px,10vw,140px));max-width:var(--max);margin:clamp(18px,3vw,32px) auto;border-block-color:#d7bd8b65;background:linear-gradient(90deg,transparent,#d7bd8b09 18%,#e8d49f16 50%,#d7bd8b09 82%,transparent);box-shadow:0 0 28px #d7bd8b0b}
-.section-divider::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 39%,#fff2d40a 49%,#fff2d421 50%,#fff2d40a 51%,transparent 61%);transform:translateX(-110%);animation:section-divider-sheen 9s ease-in-out infinite}
-.section-divider-track span{text-shadow:0 0 12px #dbc58c42}
-.section-divider-track i{text-shadow:0 0 9px #f1dbad70}
-@keyframes section-divider-sheen{0%,62%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
-.ticker,.brand-ticker{border-block-color:#d7bd8b65!important;background:linear-gradient(90deg,transparent,#d7bd8b0b 18%,#e8d49f16 50%,#d7bd8b0b 82%,transparent);box-shadow:0 0 24px #d7bd8b0b}
-.ticker{width:calc(100% - clamp(40px,10vw,140px));max-width:var(--max);margin-inline:auto}
-.ticker-track,.brand-ticker-track{display:flex;align-items:center;justify-content:flex-start;gap:clamp(24px,4vw,54px);width:max-content;min-width:max-content;margin:0;padding:13px 0;animation:section-divider-scroll 38s linear infinite;will-change:transform}
-.ticker span,.brand-ticker span{color:#e4ca91;text-shadow:0 0 11px #d7bd8b3b}
-.ticker i,.brand-ticker i{color:#e5cb91;background-color:#e5cb91;box-shadow:0 0 9px #e5cb9160}
-.rules-section,.audience-section,.faq-section,.footer{border-top:0!important}
 @media(max-width:760px){
  .decks-grid .deck-tile .deck-mark{font-size:35px!important}
- .section-divider{width:calc(100% - 40px);margin:22px auto}
- .section-divider-track{width:100%;padding:11px 8px;gap:8px;animation:none;justify-content:center}
- .section-divider-track span{font-size:8px;letter-spacing:.09em}
- .section-divider-track span:nth-of-type(n+2),.section-divider-track i:nth-of-type(n+2){display:none}
- .section-divider::after{display:none}
- .ticker{width:calc(100% - 40px)}
- .ticker-track,.brand-ticker-track{gap:20px;padding:11px 0;animation-duration:32s}
- .ticker span,.brand-ticker span{font-size:8px;letter-spacing:.11em}
- .ticker i,.brand-ticker i{flex:0 0 4px}
+ .section-divider,.ticker,.brand-ticker{width:calc(100% - 40px)}
+ .section-divider{margin-block:18px}
+ .section-divider-track,.ticker-track,.brand-ticker-track{gap:22px;padding:11px 0;animation-duration:32s}
+ .section-divider-track span,.ticker span,.brand-ticker span{font-size:8px;letter-spacing:.11em}
+ .section-divider-track i,.ticker-track i,.brand-ticker-track i{width:6px;height:10px;font-size:9px}
+ .section-divider+.intro-section{padding-block-start:42px}
+ .decks-section{padding-top:36px!important}
+ .rules-section{padding-bottom:48px!important}
+ .rules-section+.section-divider{margin-block-start:8px;margin-block-end:14px}
+ .demo-callout+.section-divider{margin-block-start:32px;margin-block-end:15px}
+ .section-divider+.product-section{padding-block-start:28px!important}
+ .product-section{padding-block-end:42px!important}
+ .product-intro{margin-bottom:19px!important}
+ .warm-product-gallery .product-shot{aspect-ratio:1.35;border-radius:12px}
+ .warm-product-gallery .product-shot figcaption{padding:23px 8px 8px;font-size:8px;letter-spacing:.04em}
+ .product-shot figcaption span{font-size:7px}
+ .product-section+.section-divider{margin-block:14px 18px}
+ .section-divider+.audience-section{padding-block-start:32px!important}
+ .audience-section{padding-block-end:38px!important}
+ .audience-section+.section-divider{margin-block:16px}
+ .section-divider+.telegram-section{padding-block-start:27px!important}
+ .telegram-section{padding-block-end:35px!important}
+ .access-section{padding-bottom:34px!important}
+ .faq-section{padding-block:32px 46px!important}
 }
-@media(prefers-reduced-motion:reduce){.section-divider-track,.ticker-track,.brand-ticker-track{animation:none!important}.section-divider::after{display:none}}
-/* Restore the same refined gold marquee between all major homepage blocks. */
-.brand-ticker i{background:none!important;box-shadow:none!important;color:#e5cb91!important}
-.section-divider+.intro-section{padding-block-start:clamp(54px,7vw,82px)}
-.section-divider+.product-section{padding-block-start:clamp(54px,7vw,82px)}
-@media(max-width:760px){.section-divider+.intro-section,.section-divider+.product-section{padding-block-start:54px}}
+@media(prefers-reduced-motion:reduce){.section-divider-track,.ticker-track,.brand-ticker-track{animation:none!important}.section-divider::after{display:none}.product-shot img{transition:none}}
