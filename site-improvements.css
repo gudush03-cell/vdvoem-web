@@ -118,3 +118,57 @@
  .faq-section{padding-block:32px 46px!important}
 }
 @media(prefers-reduced-motion:reduce){.section-divider-track,.ticker-track,.brand-ticker-track{animation:none!important}.section-divider::after{display:none}.product-shot img{transition:none}}
+
+/* Full product concept image: preserve its proportions and keep the details legible. */
+.box-spec-gallery{
+  width:min(100%,1040px);
+  margin:clamp(18px,2.4vw,30px) auto 0;
+  text-align:center;
+}
+.box-spec-visual-link{
+  display:block;
+  overflow:hidden;
+  padding:clamp(4px,.65vw,7px);
+  border:1px solid #e8c88c70;
+  border-radius:clamp(16px,2vw,24px);
+  background:linear-gradient(145deg,#3c2730,#19131a 72%);
+  box-shadow:0 20px 54px #09050a70,0 0 34px #dbb87912,inset 0 1px #fff2;
+  line-height:0;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.box-spec-visual-link:hover{
+  border-color:#efd49a9c;
+  box-shadow:0 24px 62px #09050a80,0 0 38px #dbb8791c,inset 0 1px #fff3;
+}
+.box-spec-visual-link:focus-visible{outline:3px solid #f4dca7;outline-offset:4px}
+.box-spec-visual-link img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  border-radius:calc(clamp(16px,2vw,24px) - 5px);
+}
+.box-spec-gallery figcaption{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px 11px;
+  padding:12px 8px 0;
+  color:#e8c88c;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.07em;
+  line-height:1.5;
+}
+.box-spec-gallery figcaption>span:first-child{color:#f2a1bd;font-size:13px}
+.box-spec-gallery figcaption i{padding-inline:5px;color:#f2a1bd;font-style:normal}
+.box-spec-gallery figcaption small{color:#a991a0;font-size:10px;font-weight:500;letter-spacing:.01em}
+@media(max-width:650px){
+  .box-spec-gallery{margin-top:14px}
+  .box-spec-visual-link{padding:4px;border-radius:15px}
+  .box-spec-visual-link img{border-radius:11px}
+  .box-spec-gallery figcaption{gap:4px 8px;padding:9px 4px 0;font-size:9px;letter-spacing:.045em}
+  .box-spec-gallery figcaption small{flex-basis:100%;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.box-spec-visual-link{transition:none}}
