@@ -45,8 +45,8 @@
 .section-divider+.intro-section{padding-block-start:clamp(54px,6vw,72px)}
 .demo-callout+.section-divider{margin-block-start:clamp(42px,5vw,56px);margin-block-end:22px}
 .section-divider+.product-section{padding-block-start:clamp(38px,4vw,52px)!important}
-.product-section{padding-block-end:72px!important}
-.product-section+.section-divider{margin-block-start:18px;margin-block-end:25px}
+.product-section{padding-block-end:48px!important}
+.product-section+.section-divider{margin-block-start:12px;margin-block-end:25px}
 .section-divider+.audience-section{padding-block-start:52px!important}
 .audience-section{padding-block-end:54px!important}
 .audience-section+.section-divider{margin-block:23px}
@@ -55,19 +55,27 @@
 .access-section{padding-bottom:48px!important}
 .faq-section{padding-block:44px 60px!important}
 
-/* Compact, individually captioned views of the four physical-game photos. */
-.warm-product-gallery{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(8px,1.2vw,14px);width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;overflow:visible;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
-.warm-product-gallery .product-shot{position:relative;display:block;aspect-ratio:1.55;min-width:0;margin:0;overflow:hidden;border:1px solid #e2c48a70;border-radius:15px;background:#191119;box-shadow:0 8px 22px #0005,0 0 18px #d7bd8b0c}
-.product-shot-link,.product-shot-window{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;line-height:0}
-.product-shot-link:focus-visible{outline:3px solid #f4dca7;outline-offset:-4px}
-.warm-product-gallery .product-shot img{position:absolute;left:0;top:0;display:block;width:200%;max-width:none;height:200%;object-fit:cover;object-position:center;aspect-ratio:auto;transform:none!important;filter:none;transition:transform .4s ease}
-.warm-product-gallery .product-shot--tl img,.warm-product-gallery .product-shot--tr img{height:228%}
-.warm-product-gallery .product-shot--tr img{left:-117%;width:217%}
-.warm-product-gallery .product-shot--bl img,.warm-product-gallery .product-shot--br img{height:204%;top:-104%}
-.warm-product-gallery .product-shot--br img{left:-117%;width:217%}
-.warm-product-gallery .product-shot figcaption{position:absolute;z-index:2;right:0;bottom:0;left:0;min-height:0;height:auto;padding:27px 11px 10px;background:linear-gradient(transparent,#130c11dd 80%)!important;color:#f4dba8;font-size:9px;font-weight:800;letter-spacing:.09em;text-align:left;text-shadow:0 1px 7px #000;line-height:1.35}
-.product-shot figcaption span{display:inline-block;margin-right:5px;color:#f29fba;font-size:8px;letter-spacing:.13em}
-.product-shot:hover img{transform:scale(1.025)!important}
+/* Keep each original photo whole and place its caption underneath. */
+.warm-product-gallery{display:flex!important;flex-direction:column;gap:clamp(15px,2vw,23px);width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;overflow:visible;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.product-photo-row{display:grid;width:100%;gap:clamp(10px,1.5vw,17px);align-items:start}
+.product-photo-row--pair{grid-template-columns:1.18fr 1fr}
+.product-photo-row--feature{grid-template-columns:1.8fr 1fr;align-items:end}
+.warm-product-gallery .product-photo-row--feature .product-shot--cards{align-self:end}
+.warm-product-gallery .product-shot{display:flex;min-width:0;flex-direction:column;align-self:start;margin:0!important;padding:0!important;overflow:visible;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:none!important}
+.product-shot-link{position:relative;display:block;width:100%;overflow:hidden;border:1px solid #e2c48a70;border-radius:15px;background:#191119;box-shadow:0 8px 22px #0005,0 0 18px #d7bd8b0c;line-height:0}
+.product-shot-window{position:absolute;inset:0;display:block;overflow:hidden;border-radius:inherit;line-height:0}
+.product-shot-link:focus-visible{outline:3px solid #f4dca7;outline-offset:3px}
+.product-shot--box .product-shot-link{aspect-ratio:1.73}
+.product-shot--welcome .product-shot-link{aspect-ratio:1.46}
+.product-shot--decks .product-shot-link{aspect-ratio:1.39}
+.product-shot--cards .product-shot-link{aspect-ratio:1.11}
+.warm-product-gallery .product-shot img{position:absolute;left:0;top:0;display:block;max-width:none;max-height:none;height:auto;aspect-ratio:auto;object-fit:fill;object-position:left top;transform:none!important;filter:none}
+.warm-product-gallery .product-shot--box img{width:185.5%;height:229.9%}
+.warm-product-gallery .product-shot--welcome img{left:-120.3%;width:220.3%;height:229.9%}
+.warm-product-gallery .product-shot--decks img{top:-80.2%;width:181.8%;height:180.2%}
+.warm-product-gallery .product-shot--cards img{left:-127.4%;top:-80.2%;width:227.3%;height:180.2%}
+.warm-product-gallery .product-shot figcaption{position:static;display:block;min-height:0;height:auto;margin:0;padding:8px 2px 0;background:none!important;color:#f4dba8;font-size:10px;font-weight:800;letter-spacing:.07em;text-align:left;text-shadow:none;line-height:1.35}
+.product-shot figcaption span{display:inline-block;margin-right:7px;color:#f29fba;font-size:8px;letter-spacing:.13em}
 .product-section .product-bottom{display:none!important}
 
 /* Keep the card fan still on touch screens and avoid hover-only motion. */
@@ -94,9 +102,12 @@
  .section-divider+.product-section{padding-block-start:28px!important}
  .product-section{padding-block-end:42px!important}
  .product-intro{margin-bottom:19px!important}
- .warm-product-gallery .product-shot{aspect-ratio:1.35;border-radius:12px}
- .warm-product-gallery .product-shot figcaption{padding:23px 8px 8px;font-size:8px;letter-spacing:.04em}
- .product-shot figcaption span{font-size:7px}
+ .warm-product-gallery{gap:14px}
+ .product-photo-row{gap:8px}
+ .product-photo-row--feature{grid-template-columns:1.8fr 1fr}
+ .warm-product-gallery .product-shot .product-shot-link{border-radius:11px}
+ .warm-product-gallery .product-shot figcaption{padding:7px 1px 0;font-size:8px;letter-spacing:.02em}
+ .product-shot figcaption span{margin-right:4px;font-size:7px}
  .product-section+.section-divider{margin-block:14px 18px}
  .section-divider+.audience-section{padding-block-start:32px!important}
  .audience-section{padding-block-end:38px!important}
