@@ -172,3 +172,7 @@
   .box-spec-gallery figcaption small{flex-basis:100%;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.box-spec-visual-link{transition:none}}
+
+/* Fine gold rule gives the home-page footer a clear, quiet start. */
+.footer.section-shell{position:relative;border-top:0!important}
+.footer.section-shell::before{content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#d7bd8b20 9%,#d7bd8b78 30%,#f1dfb270 50%,#d7bd8b78 70%,#d7bd8b20 91%,transparent 100%);box-shadow:0 0 12px #d7bd8b16}
