@@ -21,3 +21,24 @@
   .decks-grid .deck-tile strong{min-height:0!important;margin: auto 0 3px!important;font-size:12px!important;line-height:1.15!important}
   .decks-grid .deck-tile .deck-hint{margin:3px 0 0!important;font-size:8px!important;line-height:1.2!important}
 }
+
+/* Subtle editorial dividers echo the site's ticker and add a restrained gold accent. */
+.section-divider{position:relative;z-index:1;overflow:hidden;margin:clamp(18px,3vw,32px) 0;border-block:1px solid #d7bd8b30;background:linear-gradient(90deg,#ffffff03,#d7bd8b08,#ffffff03)}
+.section-divider-track{display:flex;align-items:center;gap:clamp(28px,5vw,68px);width:max-content;padding:13px 0;animation:section-divider-scroll 38s linear infinite;will-change:transform}
+.section-divider-track span{color:#e8b6c8;font-size:10px;font-weight:800;letter-spacing:.19em;white-space:nowrap}
+.section-divider-track .divider-gold{color:#dbc89c}
+.section-divider-track i{color:#d7bd8b;font-size:11px;font-style:normal}
+@keyframes section-divider-scroll{to{transform:translateX(-50%)}}
+
+/* Keep the card stack static on touch screens; desktop motion remains available. */
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+  .decks-grid .deck-tile.dealt{animation:none!important}
+  .decks-grid .deck-tile,.decks-grid .deck-tile.reveal,.decks-grid .deck-tile.reveal.in-view{opacity:1!important;transform:none!important;transition:none!important}
+  .decks-grid .deck-tile:hover{filter:none!important;transform:none!important}
+  .decks-grid .deck-tile:hover .deck-face,.decks-grid .deck-tile:nth-child(2n):hover .deck-face{transform:none!important;transition:none!important}
+  .decks-grid .deck-tile:hover .stack-leaf-back,.decks-grid .deck-tile:nth-child(2n):hover .stack-leaf-back{transform:translate(4px,-5px) rotate(3deg)!important;transition:none!important}
+  .decks-grid .deck-tile:hover .stack-leaf-middle,.decks-grid .deck-tile:nth-child(2n):hover .stack-leaf-middle{transform:translate(-3px,-2px) rotate(-2deg)!important;transition:none!important}
+  .section-divider-track{justify-content:center;gap:10px;width:100%;padding:11px 8px;animation:none;will-change:auto}
+  .section-divider-track span{font-size:8px;letter-spacing:.11em}
+  .section-divider-track span:nth-of-type(n+3),.section-divider-track i:nth-of-type(n+3){display:none}
+}

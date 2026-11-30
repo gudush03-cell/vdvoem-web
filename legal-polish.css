@@ -1,0 +1,81 @@
+/* Shared masthead and background polish for the public offer and privacy pages. */
+.legal-page {
+  background: radial-gradient(ellipse 78% 23% at 50% -7%, #672a4756, transparent 78%), linear-gradient(180deg, #160f16 0%, #100c11 47%, #1a1118 100%);
+}
+
+.legal-page::before {
+  background: radial-gradient(#fff8 .38px, transparent .65px);
+  background-size: 5px 5px;
+  mix-blend-mode: screen;
+  opacity: .09;
+}
+
+.legal-page main {
+  padding-block-start: 0;
+}
+
+.legal-page .hero {
+  padding: clamp(18px, 2.6vw, 30px) 0 32px;
+}
+
+.legal-page .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  color: #f0a1bd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  line-height: 1.5;
+}
+
+.legal-page .eyebrow::before,
+.legal-page .eyebrow::after {
+  content: "";
+  width: clamp(20px, 4vw, 42px);
+  height: 1px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, transparent, #d7bd8b, transparent);
+  opacity: .8;
+}
+
+.legal-page .hero-logo {
+  margin: 4px auto 8px;
+  animation: legal-logo-arrive .72s cubic-bezier(.2, .8, .25, 1) both;
+}
+
+.legal-page .hero h1 {
+  line-height: 1.18;
+}
+
+@keyframes legal-logo-arrive {
+  from { opacity: 0; transform: translate3d(0, 13px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (max-width: 650px) {
+  .legal-page .hero {
+    padding: 18px 0 25px;
+  }
+
+  .legal-page .hero-logo {
+    width: min(64vw, 245px);
+    max-height: 118px;
+  }
+
+  .legal-page .eyebrow {
+    gap: 9px;
+    font-size: 9px;
+    letter-spacing: .14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-page .hero-logo {
+    animation: none;
+  }
+}
